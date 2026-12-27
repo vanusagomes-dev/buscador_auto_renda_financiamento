@@ -1,0 +1,2613 @@
+/* ============================================================
+   Projeto: Buscador Automático de Renda
+   Arquivo: static/style.css
+   Autor: vanusagomes-dev-full-stack
+   Descrição: Identidade visual, layout responsivo, faixas de
+              renda, efeitos visuais de tela e regras de
+              impressão/exportação em PDF.
+   ============================================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+
+:root {
+
+    --azul-escuro: #052b61;
+    --azul: #0a4c96;
+    --azul-claro: #e4eef9;
+
+    --laranja: #f28c18;
+    --laranja-claro: #fff0dc;
+
+    --verde: #16834a;
+    --verde-claro: #dff4e7;
+
+    --amarelo: #f4c542;
+    --rosa: #df8ca7;
+    --roxo: #9d7bd8;
+    --azul-faixa: #5389c7;
+
+    --cinza: #64748b;
+
+    --borda: #8493a4;
+
+    --fundo: #d5dbe2;
+
+    --branco: #ffffff;
+
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+
+body {
+
+    margin: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            #dfe4e9 0%,
+            #cbd2da 52%,
+            #b9c2cc 100%
+        );
+
+    color: #152033;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+}
+
+
+.pagina {
+
+    width: 97%;
+
+    max-width: 1950px;
+
+    margin: 0 auto;
+
+    padding:
+        25px 0 45px;
+
+}
+
+
+/* ============================================================
+   CABEÇALHO 3D
+============================================================ */
+
+.placa-3d {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    padding:
+        18px 22px;
+
+    border-radius: 0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #0c5aab,
+            #052b61
+        );
+
+    box-shadow:
+        0 7px 0 #031d43,
+        0 15px 28px
+        rgba(
+            5,
+            43,
+            97,
+            .28
+        );
+
+}
+
+
+.placa-3d h1 {
+
+    margin: 0;
+
+    color: #ffffff;
+
+    font-size: 31px;
+
+    font-weight: 900;
+
+    letter-spacing: .015em;
+
+    text-shadow:
+        0 2px 3px
+        rgba(
+            0,
+            0,
+            0,
+            .35
+        );
+
+}
+
+
+.indicador {
+
+    width: 20px;
+
+    height: 20px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #73f293;
+
+    color: #052b61;
+
+    font-size: 13px;
+
+    font-weight: 900;
+
+    box-shadow:
+        0 0 10px
+        #73f293,
+        0 0 18px
+        rgba(
+            115,
+            242,
+            147,
+            .75
+        );
+
+    animation:
+        brilho-cifrao
+        1.8s
+        ease-in-out
+        infinite;
+
+}
+
+
+.indicador::before {
+
+    content:
+        "$";
+
+    line-height:
+        1;
+
+    text-shadow:
+        0 0 5px
+        #ffffff;
+
+}
+
+
+@keyframes brilho-cifrao {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0)
+            scale(1);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-3px)
+            scale(1.08);
+
+    }
+
+}
+
+
+/* ============================================================
+   PESQUISA
+============================================================ */
+
+.painel-pesquisa {
+
+    margin-top: 22px;
+
+    margin-bottom: 16px;
+
+    padding: 19px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #eef1f4,
+            #cdd4db
+        );
+
+    border:
+        1px solid
+        #9ca8b5;
+
+    border-radius: 0;
+
+    box-shadow:
+        0 8px 20px
+        rgba(
+            16,
+            24,
+            40,
+            .14
+        );
+
+}
+
+
+.titulo-pesquisa {
+
+    margin-bottom: 10px;
+
+    color:
+        var(--azul-escuro);
+
+    font-size: 12px;
+
+    font-weight: 900;
+
+    letter-spacing: .11em;
+
+}
+
+
+.linha-pesquisa {
+
+    display: flex;
+
+    align-items: end;
+
+    gap: 10px;
+
+}
+
+
+.campo-renda {
+
+    flex: 1;
+
+}
+
+
+.campo-renda label {
+
+    display: block;
+
+    margin-bottom: 7px;
+
+    color:
+        var(--azul-escuro);
+
+    font-weight: 800;
+
+}
+
+
+.campo-renda input {
+
+    width: 100%;
+
+    height: 50px;
+
+    padding:
+        0 14px;
+
+    border:
+        2px solid
+        #9ca8b5;
+
+    border-radius: 0;
+
+    background:
+        #e8edf1;
+
+    font-size: 16px;
+
+    outline: none;
+
+}
+
+
+.campo-renda input:focus {
+
+    border-color:
+        var(--azul);
+
+    box-shadow:
+        0 0 0 4px
+        rgba(
+            10,
+            76,
+            150,
+            .10
+        );
+
+}
+
+
+.botao {
+
+    height: 50px;
+
+    min-width: 160px;
+
+    padding:
+        0 17px;
+
+    border: 0;
+
+    border-radius: 0;
+
+    color: #ffffff;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    transition:
+        transform .15s ease,
+        box-shadow .15s ease;
+
+}
+
+
+.botao:hover {
+
+    transform:
+        translateY(-2px);
+
+}
+
+
+.botao:active {
+
+    transform:
+        translateY(1px);
+
+}
+
+
+.botao:disabled {
+
+    opacity:
+        .60;
+
+    cursor:
+        wait;
+
+}
+
+
+.botao-pesquisar {
+
+    background:
+        linear-gradient(
+            145deg,
+            #0d5cad,
+            #052b61
+        );
+
+    box-shadow:
+        0 5px 0 #031d43;
+
+}
+
+
+.botao-imprimir {
+
+    min-width:
+        210px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #ffac43,
+            #df7600
+        );
+
+    box-shadow:
+        0 5px 0 #a85200;
+
+}
+
+
+.mensagem {
+
+    min-height:
+        23px;
+
+    margin-top:
+        9px;
+
+    font-weight:
+        800;
+
+}
+
+
+.mensagem.pesquisando {
+
+    color:
+        var(--azul);
+
+}
+
+
+.mensagem.sucesso {
+
+    color:
+        var(--verde);
+
+}
+
+
+.mensagem.erro {
+
+    color:
+        #b42318;
+
+}
+
+
+/* ============================================================
+   CONTROLE DAS PÁGINAS
+============================================================ */
+
+.controle {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+    margin-bottom:
+        10px;
+
+}
+
+
+.controle > span {
+
+    color:
+        var(--azul-escuro);
+
+    font-size:
+        12px;
+
+    font-weight:
+        900;
+
+}
+
+
+.botoes-pagina {
+
+    display:
+        flex;
+
+    gap:
+        7px;
+
+}
+
+
+.botoes-pagina button {
+
+    min-width:
+        108px;
+
+    height:
+        37px;
+
+    padding:
+        0 10px;
+
+    border:
+        1px solid
+        #8f9ba8;
+
+    border-radius:
+        0;
+
+    background:
+        linear-gradient(
+            145deg,
+            #edf1f4,
+            #cbd2d9
+        );
+
+    color:
+        var(--azul-escuro);
+
+    font-weight:
+        800;
+
+    cursor:
+        pointer;
+
+    box-shadow:
+        0 3px 0
+        #9da8b3;
+
+}
+
+
+.botoes-pagina button:hover {
+
+    background:
+        var(--azul-claro);
+
+}
+
+
+.botoes-pagina button.ativo {
+
+    background:
+        var(--azul-escuro);
+
+    color:
+        #ffffff;
+
+    border-color:
+        var(--azul-escuro);
+
+    box-shadow:
+        0 3px 0
+        #031d43;
+
+}
+
+
+/* ============================================================
+   TABELA 3D
+============================================================ */
+
+.tabela-card {
+
+    overflow:
+        visible;
+
+    background:
+        #c7ced5;
+
+    border:
+        1px solid
+        #758290;
+
+    border-radius:
+        0;
+
+    box-shadow:
+        0 7px 0 #8e99a5,
+        0 15px 28px
+        rgba(
+            16,
+            24,
+            40,
+            .18
+        );
+
+}
+
+
+.barra-tabela {
+
+    height:
+        39px;
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    padding:
+        0 15px;
+
+    background:
+        linear-gradient(
+            180deg,
+            #0a4c96,
+            #052b61
+        );
+
+    color:
+        #ffffff;
+
+    font-size:
+        12px;
+
+    font-weight:
+        900;
+
+    letter-spacing:
+        .04em;
+
+}
+
+
+.tabela-scroll {
+
+    width:
+        100%;
+
+    overflow-x:
+        auto;
+
+}
+
+
+table {
+
+    width:
+        100%;
+
+    min-width:
+        1900px;
+
+    table-layout:
+        fixed;
+
+    border-collapse:
+        collapse;
+
+    font-size:
+        11px;
+
+}
+
+
+/* ============================================================
+   LARGURA DAS 13 COLUNAS
+============================================================ */
+
+th:nth-child(1),
+td:nth-child(1) {
+    width: 165px;
+}
+
+
+th:nth-child(2),
+td:nth-child(2) {
+    width: 120px;
+}
+
+
+th:nth-child(3),
+td:nth-child(3) {
+    width: 130px;
+}
+
+
+th:nth-child(4),
+td:nth-child(4) {
+    width: 120px;
+}
+
+
+th:nth-child(5),
+td:nth-child(5) {
+    width: 120px;
+}
+
+
+th:nth-child(6),
+td:nth-child(6) {
+    width: 145px;
+}
+
+
+th:nth-child(7),
+td:nth-child(7) {
+    width: 120px;
+}
+
+
+th:nth-child(8),
+td:nth-child(8) {
+    width: 120px;
+}
+
+
+th:nth-child(9),
+td:nth-child(9) {
+    width: 145px;
+}
+
+
+th:nth-child(10),
+td:nth-child(10) {
+    width: 135px;
+}
+
+
+th:nth-child(11),
+td:nth-child(11) {
+    width: 135px;
+}
+
+
+th:nth-child(12),
+td:nth-child(12) {
+    width: 140px;
+}
+
+
+th:nth-child(13),
+td:nth-child(13) {
+    width: 110px;
+}
+
+
+/* ============================================================
+   CABEÇALHO DA TABELA
+============================================================ */
+
+thead th {
+
+    position:
+        relative;
+
+    height:
+        75px;
+
+    padding:
+        7px 5px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #08366f,
+            #052b61
+        );
+
+    color:
+        #ffffff;
+
+    border:
+        1px solid
+        #ffffff;
+
+    border-radius:
+        0;
+
+    text-align:
+        center;
+
+    vertical-align:
+        middle;
+
+    line-height:
+        1.13;
+
+    word-break:
+        normal;
+
+    overflow:
+        visible;
+
+    transition:
+        transform .18s ease,
+        box-shadow .18s ease,
+        background-position .45s ease;
+
+}
+
+
+/* ============================================================
+   CORPO
+============================================================ */
+
+tbody td {
+
+    height:
+        31px;
+
+    padding:
+        5px 6px;
+
+    border:
+        1px solid
+        var(--borda);
+
+    background:
+        #dfe4e8;
+
+    text-align:
+        center;
+
+    vertical-align:
+        middle;
+
+    white-space:
+        nowrap;
+
+    overflow:
+        hidden;
+
+    text-overflow:
+        ellipsis;
+
+}
+
+
+tbody tr:nth-child(even) td {
+
+    background:
+        #d3d9df;
+
+}
+
+
+/* ============================================================
+   PRIMEIRA COLUNA
+============================================================ */
+
+tbody td:first-child {
+
+    background:
+        #c3d3e2;
+
+    color:
+        var(--azul-escuro);
+
+    white-space:
+        normal;
+
+    font-weight:
+        900;
+
+}
+
+
+tbody tr:nth-child(even)
+td:first-child {
+
+    background:
+        #bdcedd;
+
+}
+
+
+.coluna-renda {
+
+    font-weight:
+        900;
+
+}
+
+
+/* ============================================================
+   FIM DAS FAIXAS
+============================================================ */
+
+tbody tr[data-faixa="faixa-1"]
+td {
+
+    border-bottom:
+        5px solid
+        var(--amarelo);
+
+}
+
+
+tbody tr[data-faixa="faixa-2"]
+td {
+
+    border-bottom:
+        5px solid
+        var(--laranja);
+
+}
+
+
+tbody tr[data-faixa="faixa-3"]
+td {
+
+    border-bottom:
+        5px solid
+        var(--rosa);
+
+}
+
+
+tbody tr[data-faixa="faixa-4"]
+td {
+
+    border-bottom:
+        5px solid
+        var(--roxo);
+
+}
+
+
+tbody tr[data-faixa="sbpe"]
+td {
+
+    border-bottom:
+        5px solid
+        var(--azul-faixa);
+
+}
+
+
+tbody tr[data-faixa="r2v"]
+td {
+
+    border-bottom:
+        5px solid
+        var(--verde);
+
+}
+
+
+/* ============================================================
+   PERCORRENDO
+============================================================ */
+
+tbody tr.linha-percorrida td {
+
+    background:
+        var(--laranja-claro)
+        !important;
+
+    border-top:
+        2px solid
+        var(--laranja);
+
+    border-bottom:
+        2px solid
+        var(--laranja);
+
+}
+
+
+/* ============================================================
+   ENCONTRADA
+============================================================ */
+
+tbody tr.linha-encontrada td {
+
+    background:
+        var(--verde-claro)
+        !important;
+
+    border-top:
+        3px solid
+        var(--verde);
+
+    border-bottom:
+        3px solid
+        var(--verde);
+
+    font-weight:
+        900;
+
+}
+
+
+/* ============================================================
+   RODAPÉ
+============================================================ */
+
+footer {
+
+    display:
+        flex;
+
+    justify-content:
+        space-between;
+
+    margin-top:
+        12px;
+
+    color:
+        var(--cinza);
+
+    font-size:
+        12px;
+
+}
+
+
+/* ============================================================
+   EFEITOS VISUAIS — SOMENTE NA TELA
+============================================================ */
+
+@media screen {
+
+
+    /* ========================================================
+       TABELA 3D
+    ======================================================== */
+
+    .tabela-card {
+
+        transition:
+            transform .18s ease,
+            box-shadow .18s ease;
+
+    }
+
+
+    .tabela-card:hover {
+
+        transform:
+            translateY(-2px);
+
+        box-shadow:
+            0 9px 0 #8e99a5,
+            0 20px 34px
+            rgba(
+                16,
+                24,
+                40,
+                .24
+            );
+
+    }
+
+
+    /* ========================================================
+       TÍTULO CIFRÕES
+    ======================================================== */
+
+    .placa-3d {
+
+        position:
+            relative;
+
+        overflow:
+            visible;
+
+        transition:
+            transform .18s ease,
+            box-shadow .18s ease;
+
+    }
+
+
+    .placa-3d::after {
+
+        content:
+            "$  $  $";
+
+        position:
+            absolute;
+
+        z-index:
+            9999;
+
+        top:
+            48%;
+
+        left:
+            18%;
+
+        color:
+            #f7d85c;
+
+        font-size:
+            17px;
+
+        font-weight:
+            900;
+
+        letter-spacing:
+            4px;
+
+        white-space:
+            nowrap;
+
+        opacity:
+            0;
+
+        pointer-events:
+            none;
+
+        text-shadow:
+            0 0 5px
+            #fffde8,
+            0 0 12px
+            #f4d35e,
+            0 0 24px
+            rgba(
+                212,
+                175,
+                55,
+                .95
+            );
+
+        transform:
+            translate(
+                0,
+                8px
+            )
+            scale(.45);
+
+    }
+
+
+    .placa-3d:hover {
+
+        transform:
+            translateY(-2px);
+
+        box-shadow:
+            0 8px 0 #7a5c08,
+            0 0 15px
+            rgba(
+                212,
+                175,
+                55,
+                .62
+            ),
+            0 16px 30px
+            rgba(
+                5,
+                43,
+                97,
+                .30
+            );
+
+    }
+
+
+    .placa-3d:hover::after {
+
+        opacity:
+            1;
+
+        animation:
+            cifroes-frente
+            1.25s
+            ease-out
+            forwards;
+
+    }
+
+
+    /* ========================================================
+       PESQUISAR
+       CIFRÕES
+    ======================================================== */
+
+    .botao-pesquisar {
+
+        position:
+            relative;
+
+        overflow:
+            visible;
+
+    }
+
+
+    .botao-pesquisar::after {
+
+        content:
+            "$  $  $";
+
+        position:
+            absolute;
+
+        z-index:
+            999;
+
+        top:
+            45%;
+
+        left:
+            18%;
+
+        color:
+            #f7d85c;
+
+        font-size:
+            16px;
+
+        font-weight:
+            900;
+
+        letter-spacing:
+            4px;
+
+        white-space:
+            nowrap;
+
+        opacity:
+            1;
+
+        pointer-events:
+            none;
+
+        text-shadow:
+            0 0 5px
+            #fffde8,
+            0 0 12px
+            #f4d35e,
+            0 0 22px
+            rgba(
+                212,
+                175,
+                55,
+                .95
+            );
+
+        transform:
+            translate(
+                0,
+                8px
+            )
+            scale(.45);
+
+    }
+
+
+    .botao-pesquisar:hover {
+
+        transform:
+            translateY(-3px);
+
+        border:
+            1px solid
+            #d4af37;
+
+        box-shadow:
+            0 7px 0 #7a5c08,
+            0 0 13px
+            rgba(
+                212,
+                175,
+                55,
+                .68
+            ),
+            0 12px 24px
+            rgba(
+                5,
+                43,
+                97,
+                .28
+            );
+
+    }
+
+
+    .botao-pesquisar:hover::after {
+
+        opacity:
+            1;
+
+        animation:
+            cifroes-frente
+            1.25s
+            ease-out
+            forwards;
+
+    }
+
+
+    .botao-pesquisar:active {
+
+        transform:
+            translateY(1px);
+
+        box-shadow:
+            0 2px 0 #7a5c08,
+            0 0 7px
+            rgba(
+                212,
+                175,
+                55,
+                .48
+            ),
+            0 5px 10px
+            rgba(
+                5,
+                43,
+                97,
+                .18
+            );
+
+    }
+
+
+    /* ========================================================
+       IMPRIMIR
+       CIFRÕES
+    ======================================================== */
+
+    .botao-imprimir {
+
+        position:
+            relative;
+
+        overflow:
+            visible;
+
+    }
+
+
+    .botao-imprimir::after {
+
+        content:
+            "$ $ $";
+
+        position:
+            absolute;
+
+        z-index:
+            999;
+
+        top:
+            45%;
+
+        left:
+            18%;
+
+        color:
+            #f7d85c;
+
+        font-size:
+            16px;
+
+        font-weight:
+            900;
+
+        letter-spacing:
+            4px;
+
+        white-space:
+            nowrap;
+
+        opacity:
+            1;
+
+        pointer-events:
+            none;
+
+        text-shadow:
+            0 0 5px
+            #f7e954,
+            0 0 12px
+            #f4d35e,
+            0 0 22px
+            rgba(
+                212,
+                175,
+                55,
+                .95
+            );
+
+        transform:
+            translate(
+                0,
+                8px
+            )
+            scale(.45);
+
+    }
+
+
+    .botao-imprimir:hover {
+
+        transform:
+            translateY(-3px);
+
+        border:
+            1px solid
+            #d4af37;
+
+        box-shadow:
+            0 7px 0 #a85200,
+            0 0 14px
+            rgba(
+                212,
+                175,
+                55,
+                .68
+            ),
+            0 12px 24px
+            rgba(
+                160,
+                82,
+                0,
+                .24
+            );
+
+    }
+
+
+    .botao-imprimir:hover::after {
+
+        opacity:
+            1;
+
+        animation:
+            cifroes-frente
+            1.25s
+            ease-out
+            forwards;
+
+    }
+
+
+    /* ========================================================
+       ANIMAÇÃO DOS CIFRÕES
+       SOMENTE EFEITO VISUAL
+    ======================================================== */
+
+    @keyframes cifroes-frente {
+
+        0% {
+
+            opacity:
+                1;
+
+            transform:
+                translate3d(
+                    0,
+                    10px,
+                    0
+                )
+                scale(.45)
+                rotate(-5deg);
+
+            filter:
+                blur(1px);
+
+        }
+
+
+        20% {
+
+            opacity:
+                1;
+
+            transform:
+                translate3d(
+                    -4px,
+                    0,
+                    0
+                )
+                scale(.85)
+                rotate(-1deg);
+
+            filter:
+                blur(.3px);
+
+        }
+
+
+        50% {
+
+            opacity:
+                1;
+
+            transform:
+                translate3d(
+                    6px,
+                    -13px,
+                    0
+                )
+                scale(1.25)
+                rotate(3deg);
+
+            filter:
+                blur(0);
+
+            text-shadow:
+                0 0 7px
+                #ffffff,
+                0 0 15px
+                #f4d35e,
+                0 0 28px
+                #d4af37;
+
+        }
+
+
+        75% {
+
+            opacity:
+                .80;
+
+            transform:
+                translate3d(
+                    16px,
+                    -28px,
+                    0
+                )
+                scale(1.45)
+                rotate(7deg);
+
+        }
+
+
+        100% {
+
+            opacity:
+                0;
+
+            transform:
+                translate3d(
+                    30px,
+                    -48px,
+                    0
+                )
+                scale(1.65)
+                rotate(11deg);
+
+            filter:
+                blur(.7px);
+
+        }
+
+    }
+
+
+    /* ========================================================
+       CABEÇALHOS DAS 13 COLUNAS
+       CIFRÕES
+    ======================================================== */
+
+    thead th::after {
+
+        content:
+            "$  $  $";
+
+        position:
+            absolute;
+
+        z-index:
+            999;
+
+        top:
+            70%;
+
+        left:
+            15%;
+
+        color:
+            #f7d85c;
+
+        font-size:
+            14px;
+
+        font-weight:
+            800;
+
+        letter-spacing:
+            2px;
+
+        white-space:
+            nowrap;
+
+        opacity:
+            1;
+
+        pointer-events:
+            none;
+
+        text-shadow:
+            0 0 5px
+            #fffde8,
+            0 0 11px
+            #f4d35e,
+            0 0 20px
+            rgba(
+                212,
+                175,
+                55,
+                .95
+            );
+
+        transform:
+            translate(
+                0,
+                8px
+            )
+            scale(.45);
+
+    }
+
+
+    thead th:hover {
+
+        transform:
+            translateY(-2px);
+
+        background:
+            linear-gradient(
+                145deg,
+                #0e5eaf,
+                #052b61
+            );
+
+        border-color:
+            #f4d35e;
+
+        box-shadow:
+            0 5px 0 #7a5c08,
+            0 0 13px
+            rgba(
+                212,
+                175,
+                55,
+                .70
+            ),
+            0 8px 18px
+            rgba(
+                212,
+                175,
+                55,
+                .20
+            );
+
+    }
+
+
+    thead th:hover::after {
+
+        opacity:
+            6;
+
+        animation:
+            cifroes-frente-coluna
+            1.30s
+            ease-out
+            forwards;
+
+    }
+
+
+    @keyframes cifroes-frente-coluna {
+
+        0% {
+
+            opacity:
+                0;
+
+            transform:
+                translate3d(
+                    0,
+                    8px,
+                    0
+                )
+                scale(.45)
+                rotate(-4deg);
+
+        }
+
+
+        20% {
+
+            opacity:
+                1;
+
+            transform:
+                translate3d(
+                    -3px,
+                    -1px,
+                    0
+                )
+                scale(.80)
+                rotate(0deg);
+
+        }
+
+
+        50% {
+
+            opacity:
+                1;
+
+            transform:
+                translate3d(
+                    5px,
+                    -12px,
+                    0
+                )
+                scale(1.15)
+                rotate(3deg);
+
+            text-shadow:
+                0 0 6px
+                #ffffff,
+                0 0 14px
+                #f4d35e,
+                0 0 24px
+                #d4af37;
+
+        }
+
+
+        75% {
+
+            opacity:
+                .80;
+
+            transform:
+                translate3d(
+                    12px,
+                    -24px,
+                    0
+                )
+                scale(1.35)
+                rotate(6deg);
+
+        }
+
+
+        100% {
+
+            opacity:
+                0;
+
+            transform:
+                translate3d(
+                    22px,
+                    -40px,
+                    0
+                )
+                scale(1.50)
+                rotate(9deg);
+
+        }
+
+    }
+
+
+    /* =====================================================
+       GOLD NA TARJA AZUL
+ ======================================================== */
+
+    .barra-tabela {
+
+        transition:
+            transform .18s ease,
+            box-shadow .18s ease,
+            border-color .18s ease;
+
+    }
+
+
+    .barra-tabela:hover {
+
+        transform:
+            translateY(-2px);
+
+        border-bottom:
+            2px solid
+            #d4af37;
+
+        box-shadow:
+            0 5px 0 #f6ce07,
+            0 0 10px
+            rgba(
+                212,
+                175,
+                55,
+                .62
+            ),
+            0 10px 22px
+            rgba(
+                5,
+                43,
+                97,
+                .30
+            );
+
+    }
+
+
+    /* ========================================================
+       GOLD NOS BOTÕES DE PÁGINA
+============================================================ */
+
+    .botoes-pagina button {
+
+        transition:
+            transform .15s ease,
+            box-shadow .15s ease,
+            background .15s ease,
+            border-color .15s ease;
+
+    }
+
+
+    .botoes-pagina button:hover {
+
+        transform:
+            translateY(-2px);
+
+        background:
+            linear-gradient(
+                145deg,
+                #eac523,
+                #e70d0d
+            );
+
+        border-color:
+            #d4af37;
+
+        color:
+            #eb0d0d;
+
+        box-shadow:
+            0 5px 0 #a47d12,
+            0 0 10px
+            rgba(237, 9, 9, 0.62),
+            0 9px 18px
+            rgba(
+                16,
+                24,
+                40,
+                .16
+            );
+
+    }
+
+
+    .botoes-pagina button.ativo:hover {
+
+        background:
+            linear-gradient(
+                145deg,
+                #0d5cad,
+                #052b61
+            );
+
+        color:
+            #ffffff;
+
+        border-color:
+            #d4af37;
+
+        box-shadow:
+            0 5px 0 #7a5c08,
+            0 0 11px
+            rgba(
+                212,
+                175,
+                55,
+                .72
+            ),
+            0 9px 18px
+            rgba(
+                5,
+                43,
+                97,
+                .24
+            );
+
+    }
+
+
+    /* ========================================================
+       HOVER DAS LINHAS
+       SEM MOVIMENTO FÍSICO
+    ======================================================== */
+
+    tbody tr {
+
+        transition:
+            box-shadow .16s ease;
+
+    }
+
+
+    tbody tr:hover td {
+
+        background:
+            #dfe4e8 !important;
+
+        box-shadow:
+            inset 0 1px 0
+            rgba(
+                255,
+                255,
+                255,
+                .75
+            ),
+            inset 0 -1px 0
+            rgba(
+                10,
+                76,
+                150,
+                .16
+            );
+
+    }
+
+
+    tbody tr:nth-child(even):hover td {
+
+        background:
+            #d3d9df !important;
+
+    }
+
+
+    tbody tr:hover td:first-child {
+
+        background:
+            #c3d3e2 !important;
+
+        color:
+            var(--azul-escuro);
+
+    }
+
+
+    tbody tr:nth-child(even):hover td:first-child {
+
+        background:
+            #bdcedd !important;
+
+    }
+
+
+    /* ========================================================
+       LINHA ENCONTRADA | VERDE
+    ======================================================== */
+
+    tbody tr.linha-encontrada:hover td {
+
+        background:
+            var(--verde-claro) !important;
+
+        box-shadow:
+            inset 0 2px 0
+            var(--verde),
+            inset 0 -2px 0
+            var(--verde),
+            0 0 10px
+            rgba(
+                22,
+                131,
+                74,
+                .18
+            );
+
+    }
+
+
+    /* ========================================================
+       TOCHA 🔥 DO MOUSE
+       UMA ÚNICA CHAMA
+       SOMENTE NA TELA
+    ======================================================== */
+
+    .chama-cursor {
+
+        position:
+            fixed;
+
+        left:
+            0;
+
+        top:
+            0;
+
+        width:
+            34px;
+
+        height:
+            34px;
+
+        display:
+            flex;
+
+        align-items:
+            center;
+
+        justify-content:
+            center;
+
+        pointer-events:
+            none;
+
+        z-index:
+            999999;
+
+        font-size:
+            34px;
+
+        line-height:
+            1;
+
+        white-space:
+            nowrap;
+
+        transform:
+            translate(
+                -50%,
+                -50%
+            );
+
+        transform-origin:
+            center;
+
+        text-shadow:
+            0 -2px 4px
+            rgba(
+                255,
+                248,
+                176,
+                .95
+            ),
+
+            0 -4px 8px
+            rgba(
+                255,
+                215,
+                0,
+                .78
+            ),
+
+            -3px -3px 8px
+            rgba(
+                255,
+                193,
+                7,
+                .62
+            ),
+
+            3px -3px 8px
+            rgba(
+                255,
+                193,
+                7,
+                .62
+            ),
+
+            -5px -7px 12px
+            rgba(
+                212,
+                175,
+                55,
+                .38
+            ),
+
+            5px -7px 12px
+            rgba(
+                212,
+                175,
+                55,
+                .38
+            ),
+
+            0 -10px 16px
+            rgba(
+                212,
+                175,
+                55,
+                .22
+            );
+
+        filter:
+            drop-shadow(
+                0 -2px 4px
+                rgba(
+                    255,
+                    215,
+                    0,
+                    .90
+                )
+            )
+
+            drop-shadow(
+                -3px -3px 7px
+                rgba(
+                    255,
+                    190,
+                    0,
+                    .58
+                )
+            )
+
+            drop-shadow(
+                3px -3px 7px
+                rgba(
+                    255,
+                    190,
+                    0,
+                    .58
+                )
+            )
+
+            drop-shadow(
+                -5px -7px 11px
+                rgba(
+                    212,
+                    175,
+                    55,
+                    .36
+                )
+            )
+
+            drop-shadow(
+                5px -7px 11px
+                rgba(
+                    212,
+                    175,
+                    55,
+                    .36
+                )
+            )
+
+            drop-shadow(
+                0 -10px 15px
+                rgba(
+                    212,
+                    175,
+                    55,
+                    .20
+                )
+            );
+
+        animation:
+            fogo-real
+            .65s
+            ease-in-out
+            infinite;
+
+    }
+
+
+    /* ========================================================
+       MOVIMENTO REALISTA DA 🔥
+       FLICKER + WAVER + RISE
+    ======================================================== */
+
+    @keyframes fogo-real {
+
+        0% {
+
+            opacity:
+                .88;
+
+            transform:
+                translate(
+                    -50%,
+                    -50%
+                )
+                rotate(
+                    -3deg
+                )
+                scale(
+                    .96,
+                    .98
+                );
+
+        }
+
+
+        12% {
+
+            opacity:
+                1;
+
+            transform:
+                translate(
+                    -50%,
+                    -52%
+                )
+                rotate(
+                    2deg
+                )
+                scale(
+                    1.03,
+                    1.07
+                );
+
+        }
+
+
+        24% {
+
+            opacity:
+                .82;
+
+            transform:
+                translate(
+                    -49%,
+                    -50%
+                )
+                rotate(
+                    -4deg
+                )
+                scale(
+                    .93,
+                    .94
+                );
+
+        }
+
+
+        37% {
+
+            opacity:
+                .98;
+
+            transform:
+                translate(
+                    -51%,
+                    -53%
+                )
+                rotate(
+                    3deg
+                )
+                scale(
+                    1.05,
+                    1.11
+                );
+
+        }
+
+
+        49% {
+
+            opacity:
+                .87;
+
+            transform:
+                translate(
+                    -50%,
+                    -51%
+                )
+                rotate(
+                    -2deg
+                )
+                scale(
+                    .97,
+                    1.00
+                );
+
+        }
+
+
+        62% {
+
+            opacity:
+                1;
+
+            transform:
+                translate(
+                    -49%,
+                    -54%
+                )
+                rotate(
+                    4deg
+                )
+                scale(
+                    1.06,
+                    1.14
+                );
+
+        }
+
+
+        74% {
+
+            opacity:
+                .84;
+
+            transform:
+                translate(
+                    -51%,
+                    -51%
+                )
+                rotate(
+                    -4deg
+                )
+                scale(
+                    .94,
+                    .97
+                );
+
+        }
+
+
+        87% {
+
+            opacity:
+                1;
+
+            transform:
+                translate(
+                    -50%,
+                    -53%
+                )
+                rotate(
+                    2deg
+                )
+                scale(
+                    1.04,
+                    1.10
+                );
+
+        }
+
+
+        100% {
+
+            opacity:
+                .90;
+
+            transform:
+                translate(
+                    -50%,
+                    -51%
+                )
+                rotate(
+                    -2deg
+                )
+                scale(
+                    .98,
+                    1.02
+                );
+
+        }
+
+    }
+
+}
+
+
+/* ============================================================
+   IMPRESSÃO / SALVAR PDF
+============================================================ */
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 4mm;
+    }
+
+    * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+
+    html,
+    body {
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: #ffffff !important;
+    }
+
+    .pagina {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .placa-3d {
+        padding: 0;
+        background: #ffffff;
+        box-shadow: none;
+    }
+
+    .placa-3d h1 {
+        color: #000000;
+        font-size: 18px;
+        text-shadow: none;
+    }
+
+    .indicador,
+    .painel-pesquisa,
+    .controle,
+    .barra-tabela,
+    footer {
+        display: none !important;
+    }
+
+    .tabela-card {
+        width: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        overflow: visible;
+    }
+
+    .tabela-scroll {
+        width: 100%;
+        overflow: visible;
+    }
+
+    table {
+        width: 144.93% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        table-layout: fixed;
+        border-collapse: collapse;
+        font-size: 6.5px;
+        transform: scale(0.69);
+        transform-origin: top left;
+    }
+
+    thead th {
+        height: 43px;
+        padding: 3px;
+        background: #0b4f98 !important;
+        color: #ffffff !important;
+        border: 1px solid #ffffff;
+        text-align: center;
+        vertical-align: middle;
+        line-height: 1.1;
+        word-break: normal;
+    }
+
+    tbody td {
+        height: 18px;
+        padding: 2px 3px;
+        color: #000000 !important;
+        border: 1px solid #8493a4;
+        text-align: center;
+        vertical-align: middle;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: clip;
+    }
+
+    tbody tr:nth-child(even) td {
+        background: #f8fafc !important;
+    }
+
+    tbody td:first-child {
+        background: #e4eef9 !important;
+        color: #052b61 !important;
+        white-space: normal;
+        font-weight: 900;
+    }
+
+    tbody tr:nth-child(even) td:first-child {
+        background: #e8f1fa !important;
+    }
+
+    .coluna-renda {
+        font-weight: 900;
+    }
+
+    tbody tr[data-faixa="faixa-1"] td {
+        border-bottom: 4px solid #f4c542 !important;
+    }
+
+    tbody tr[data-faixa="faixa-2"] td {
+        border-bottom: 4px solid #f28c18 !important;
+    }
+
+    tbody tr[data-faixa="faixa-3"] td {
+        border-bottom: 4px solid #df8ca7 !important;
+    }
+
+    tbody tr[data-faixa="faixa-4"] td {
+        border-bottom: 4px solid #9d7bd8 !important;
+    }
+
+    tbody tr[data-faixa="sbpe"] td {
+        border-bottom: 4px solid #5389c7 !important;
+    }
+
+    tbody tr[data-faixa="r2v"] td {
+        border-bottom: 4px solid #16834a !important;
+    }
+
+    tbody tr.linha-percorrida td,
+    tbody tr.linha-encontrada td {
+        color: #000000 !important;
+        border-top: 1px solid #8493a4 !important;
+    }
+
+    th:nth-child(1),
+    td:nth-child(1) {
+        width: 110px;
+    }
+
+    th:nth-child(4),
+    td:nth-child(4),
+    th:nth-child(5),
+    td:nth-child(5),
+    th:nth-child(7),
+    td:nth-child(7),
+    th:nth-child(8),
+    td:nth-child(8) {
+        width: 85px;
+    }
+}
+
+
+/* ============================================================
+   RESPONSIVO
+============================================================ */
+
+@media (
+    max-width: 900px
+) {
+
+    .linha-pesquisa {
+
+        flex-direction:
+            column;
+
+        align-items:
+            stretch;
+
+    }
+
+
+    .botao {
+
+        width:
+            100%;
+
+    }
+
+
+    .controle {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .botoes-pagina {
+
+        width:
+            100%;
+
+        overflow-x:
+            auto;
+
+    }
+
+
+    .placa-3d h1 {
+
+        font-size:
+            24px;
+
+    }
+
+}

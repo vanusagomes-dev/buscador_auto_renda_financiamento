@@ -1,0 +1,21 @@
+# Projeto: Buscador Automático de Renda
+# Arquivo: .gitignore
+# Autor: vanusagomes-dev-full-stack
+# Descrição: Regras de exclusão de artefatos Python, ambientes
+#            virtuais, IDEs e arquivos temporários do sistema.
+
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+venv/
+env/
+
+.vscode/
+.idea/
+
+*.log
+.DS_Store
+Thumbs.db

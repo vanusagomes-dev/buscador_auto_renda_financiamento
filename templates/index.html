@@ -1,0 +1,168 @@
+<!--
+  Projeto: Buscador Automático de Renda
+  Arquivo: templates/index.html
+  Autor: vanusagomes-dev-full-stack
+  Descrição: Estrutura HTML da interface de consulta, painel de
+             pesquisa, impressão e tabela dinâmica de 13 colunas.
+-->
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        BUSCADOR AUTOMÁTICO DE RENDA
+    </title>
+
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="pagina">
+
+
+        <!-- Cabeçalho principal da aplicação -->
+        <header class="cabecalho">
+
+            <div class="placa-3d">
+
+                <span class="indicador"></span>
+
+                <h1>
+                    BUSCADOR AUTOMÁTICO DE RENDA
+                </h1>
+
+            </div>
+
+        </header>
+
+
+        <!-- Formulário de pesquisa e ações de impressão/exportação -->
+        <section class="painel-pesquisa">
+
+            <div class="titulo-pesquisa">
+                PESQUISA
+            </div>
+
+
+            <div class="linha-pesquisa">
+
+                <div class="campo-renda">
+
+                    <label for="renda">
+                        RENDA
+                    </label>
+
+
+                    <input
+                        id="renda"
+                        type="text"
+                        placeholder="Ex.: R$ 5.000,00"
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <button
+                    id="btnPesquisar"
+                    class="botao botao-pesquisar"
+                    type="button"
+                >
+                    PESQUISAR
+                </button>
+
+
+                <button
+                    id="btnImprimir"
+                    class="botao botao-imprimir"
+                    type="button"
+                >
+                    IMPRIMIR / SALVAR PDF
+                </button>
+
+            </div>
+
+
+            <div
+                id="mensagem"
+                class="mensagem"
+            ></div>
+
+        </section>
+
+
+        <!-- Contêiner da tabela populada dinamicamente via /api/dados -->
+        <section class="tabela-card">
+
+
+            <div class="barra-tabela">
+
+                <span>
+                    TABELA DE RENDA E FINANCIAMENTO
+                </span>
+
+            </div>
+
+
+            <div class="tabela-scroll">
+
+                <table>
+
+                    <thead>
+
+                        <tr
+                            id="cabecalhoTabela"
+                        ></tr>
+
+                    </thead>
+
+
+                    <tbody
+                        id="corpoTabela"
+                    ></tbody>
+
+                </table>
+
+            </div>
+
+
+        </section>
+
+
+        <footer>
+
+            <span>
+                13 colunas
+            </span>
+
+        </footer>
+
+
+    </main>
+
+
+    <script
+        src="{{ url_for('static', filename='script.js') }}"
+    ></script>
+
+
+</body>
+
+</html>
+
